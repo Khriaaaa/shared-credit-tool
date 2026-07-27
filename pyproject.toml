@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68,<77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shared-credit-tool"
+version = "0.1.0"
+description = "Full-control local computer tools for Codex and ChatGPT over MCP."
+requires-python = ">=3.11"
+dependencies = ["PyJWT>=2.8"]
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Shared Credit Tool Contributors" }]
+classifiers = ["License :: OSI Approved :: Apache Software License"]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=2.1,<2.2",
+  "ruff>=0.15,<0.16",
+  "typing_extensions>=4.12",
+]
+image = ["Pillow>=10.0"]
+
+[project.scripts]
+shared-credit-tool = "shared_credit_tool.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared_credit_tool*"]
