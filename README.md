@@ -1,5 +1,7 @@
 # Shared Credit Tool
 
+**English** | [简体中文](README.zh-CN.md)
+
 Shared Credit Tool is a local MCP server for two clients only:
 
 - Codex through newline-delimited stdio.
@@ -40,6 +42,9 @@ Administrator rights only when Codex itself was started elevated.
 
 ## ChatGPT Web
 
+For the complete setup and project workflow, see the
+[Chinese step-by-step guide](docs/chatgpt-web-guide.zh-CN.md).
+
 The launcher automatically downloads the latest official Windows amd64
 `cloudflared` release into `~/.shared-credit-tool/bin` when it is missing.
 You can still install it system-wide first if preferred:
@@ -57,8 +62,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-chatgpt.ps1
 The script starts the MCP server on loopback, enables OAuth, prints the OAuth
 password, and opens a Cloudflare HTTPS tunnel. It detects the tunnel hostname,
 prints the final `MCP 服务器 URL` with `/mcp` already appended, prints
-`身份验证: OAuth`, and copies the URL to the clipboard. Enter the printed
-password on the authorization page.
+`身份验证: OAuth`, and copies the URL to the clipboard. In ChatGPT, enable
+Developer mode under **Settings -> Security and login**, create an app from the
+plus button at [ChatGPT Plugins](https://chatgpt.com/plugins), choose OAuth, and
+enter the printed password on the authorization page.
 
 Dynamic registration accepts both `authorization_code` and `refresh_token`.
 Access-token responses include a rotating refresh token so ChatGPT can renew a

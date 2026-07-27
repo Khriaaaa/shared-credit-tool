@@ -19,8 +19,9 @@ Running the launcher again detects and stops only the previous Shared Credit
 Tool server and its tunnel on port 8765 before restarting. It refuses to stop
 an unrelated process that owns the port.
 
-Use the tunnel URL with `/mcp` in ChatGPT. The following discovery endpoints
-are available automatically:
+Enable ChatGPT Developer mode, create an app from the plus button at
+[ChatGPT Plugins](https://chatgpt.com/plugins), and use the tunnel URL with
+`/mcp`. The following discovery endpoints are available automatically:
 
 - `/.well-known/oauth-protected-resource`
 - `/.well-known/oauth-authorization-server`
@@ -47,3 +48,6 @@ Cloudflare Tunnel instead of the quick tunnel. Set
 
 Do not use `SHARED_CREDIT_TOOL_AUTH_MODE=noauth` through a public tunnel. Stop
 both processes immediately when remote computer control is no longer needed.
+
+The complete end-user workflow is documented in the
+[Chinese ChatGPT web guide](chatgpt-web-guide.zh-CN.md).

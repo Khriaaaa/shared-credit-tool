@@ -16,9 +16,15 @@ Codex from an elevated terminal.
 
 ## ChatGPT web
 
-Run `scripts/start-chatgpt.ps1`, then configure a custom MCP connector with the
-HTTPS URL printed by Cloudflare Tunnel plus `/mcp`. ChatGPT discovers OAuth,
+Run `scripts/start-chatgpt.ps1`, enable Developer mode under **Settings ->
+Security and login**, then open [ChatGPT Plugins](https://chatgpt.com/plugins)
+and create an app from the plus button. Use the complete HTTPS URL printed by
+the launcher, including `/mcp`, and choose OAuth. ChatGPT discovers OAuth,
 registers dynamically, and opens the authorization page. Enter the password
 printed by the script.
+
+See the [complete Chinese tutorial](chatgpt-web-guide.zh-CN.md) for account
+requirements, screenshots-equivalent field names, project prompts, and
+troubleshooting.
 
 The MCP protocol versions `2025-11-25` and `2025-06-18` are supported.

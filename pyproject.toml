@@ -24,6 +24,11 @@ image = ["Pillow>=10.0"]
 [project.scripts]
 shared-credit-tool = "shared_credit_tool.server:main"
 
+[project.urls]
+Homepage = "https://github.com/Minglink/shared-credit-tool"
+Repository = "https://github.com/Minglink/shared-credit-tool"
+Documentation = "https://github.com/Minglink/shared-credit-tool/blob/main/docs/chatgpt-web-guide.zh-CN.md"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["shared_credit_tool*"]

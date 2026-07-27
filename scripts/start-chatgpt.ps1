@@ -78,6 +78,23 @@ function Resolve-Cloudflared {
     return $executable
 }
 
+function Test-SharedCreditToolServerProcess($Process) {
+    if (-not $Process) {
+        return $false
+    }
+    $commandLine = [string]$Process.CommandLine
+    if ($commandLine -notmatch '(?i)(?:^|\s)--oauth-mode(?:\s|$)') {
+        return $false
+    }
+    if ([string]$Process.Name -ieq "shared-credit-tool.exe") {
+        return $true
+    }
+    return (
+        $commandLine -match '(?i)(?:^|\s)-m\s+shared_credit_tool(?:\s|$)' -or
+        $commandLine -match '(?i)(?:^|[\s"''][^\s"'']*[\\/])shared-credit-tool(?:\.exe)?(?:[\s"'']|$)'
+    )
+}
+
 function Stop-ExistingSession([int]$LocalPort) {
     $tunnels = Get-CimInstance Win32_Process | Where-Object {
         $_.Name -eq "cloudflared.exe" -and
@@ -91,7 +108,7 @@ function Stop-ExistingSession([int]$LocalPort) {
     $listeners = Get-NetTCPConnection -State Listen -LocalPort $LocalPort -ErrorAction SilentlyContinue
     foreach ($listener in @($listeners)) {
         $owner = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
-        if (-not $owner -or $owner.CommandLine -notmatch "shared-credit-tool\.exe.*--oauth-mode") {
+        if (-not (Test-SharedCreditToolServerProcess $owner)) {
             throw "Port $LocalPort is occupied by another program (PID $($listener.OwningProcess)); refusing to stop it."
         }
         Write-Host "Stopping previous Shared Credit Tool server (PID $($owner.ProcessId))..."

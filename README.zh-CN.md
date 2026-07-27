@@ -1,5 +1,7 @@
 # Shared Credit Tool
 
+[English](README.md) | **简体中文**
+
 Shared Credit Tool 是一个仅面向两种客户端的本地 MCP 服务：
 
 - Codex 通过 stdio 连接。
@@ -36,6 +38,9 @@ args = ["--stdio"]
 
 ## ChatGPT 网页端
 
+完整安装、连接与项目实战流程见：
+[《在 ChatGPT 网页端连接 Shared Credit Tool》](docs/chatgpt-web-guide.zh-CN.md)。
+
 启动器在找不到 `cloudflared` 时，会从 Cloudflare 官方 GitHub Release 自动
 下载最新 Windows amd64 版本到 `~/.shared-credit-tool/bin`。也可以提前安装：
 
@@ -52,7 +57,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\start-chatgpt.ps1
 脚本会请求管理员权限、启动本地 MCP、启用 OAuth、打印授权密码，并创建
 Cloudflare HTTPS 隧道。识别到 Tunnel 地址后，它会自动输出已经包含 `/mcp`
 的“`MCP 服务器 URL`”和“`身份验证: OAuth`”，并把 URL 复制到剪贴板。
-授权页面填写脚本显示的密码。
+在 ChatGPT 的 **Settings → Security and login** 中启用 Developer mode，打开
+[ChatGPT Plugins](https://chatgpt.com/plugins) 点击加号，填写完整 URL 并选择
+OAuth；授权页面填写脚本显示的密码。
 
 再次运行脚本会先安全识别并停止旧的 Shared Credit Tool 服务与对应 Tunnel，
 再完成 UAC 提权和重启；若 8765 端口属于其他程序，脚本会拒绝终止它。
